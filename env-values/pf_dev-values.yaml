@@ -1,0 +1,22 @@
+common:
+  environment: pf_dev
+  config.logLevel: "INFO"
+
+services:
+  alpha-service:
+    namespace: alpha-pf-dev
+    image.tag: "1.4.0-pf-dev"
+    config.apiBaseUrl: "https://api.pf-dev.dummy.local"
+    config.authUrl: "https://auth.pf-dev.dummy.local"
+
+  payment-service:
+    namespace: payment-pf-dev
+    image.tag: "2.1.0-pf-dev"
+    config.apiBaseUrl: "https://payment-api.pf-dev.dummy.local"
+    config.authUrl: "https://payment-auth.pf-dev.dummy.local"
+
+  order-service:
+    namespace: order-pf-dev
+    image.tag: "3.0.0-pf-dev"
+    config.apiBaseUrl: "https://order-api.pf-dev.dummy.local"
+    config.authUrl: "https://order-auth.pf-dev.dummy.local"

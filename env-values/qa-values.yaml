@@ -1,0 +1,22 @@
+common:
+  environment: qa
+  config.logLevel: "INFO"
+
+services:
+  alpha-service:
+    namespace: alpha-qa
+    image.tag: "1.4.0-qa"
+    config.apiBaseUrl: "https://api.qa.dummy.local"
+    config.authUrl: "https://auth.qa.dummy.local"
+
+  payment-service:
+    namespace: payment-qa
+    image.tag: "2.1.0-qa"
+    config.apiBaseUrl: "https://payment-api.qa.dummy.local"
+    config.authUrl: "https://payment-auth.qa.dummy.local"
+
+  order-service:
+    namespace: order-qa
+    image.tag: "3.0.0-qa"
+    config.apiBaseUrl: "https://order-api.qa.dummy.local"
+    config.authUrl: "https://order-auth.qa.dummy.local"

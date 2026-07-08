@@ -1,0 +1,22 @@
+common:
+  environment: dev
+  config.logLevel: "DEBUG"
+
+services:
+  alpha-service:
+    namespace: alpha-dev
+    image.tag: "1.4.0-dev"
+    config.apiBaseUrl: "https://api.dev.dummy.local"
+    config.authUrl: "https://auth.dev.dummy.local"
+
+  payment-service:
+    namespace: payment-dev
+    image.tag: "2.1.0-dev"
+    config.apiBaseUrl: "https://payment-api.dev.dummy.local"
+    config.authUrl: "https://payment-auth.dev.dummy.local"
+
+  order-service:
+    namespace: order-dev
+    image.tag: "3.0.0-dev"
+    config.apiBaseUrl: "https://order-api.dev.dummy.local"
+    config.authUrl: "https://order-auth.dev.dummy.local"

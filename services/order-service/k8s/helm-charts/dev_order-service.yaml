@@ -1,0 +1,31 @@
+nameOverride: order-service
+environment: dev
+namespace: order-dev
+image:
+  repository: registry.example.com/platform/order-service
+  tag: 3.0.0-dev
+  pullPolicy: IfNotPresent
+  filebeatRepository: registry.example.com/tools/filebeat
+  filebeatTag: 8.5.1
+dockerRegSecret: regsecret
+restartPolicy: Always
+replicas: 1
+knative:
+  metric: concurrency
+  target: '4'
+  minscale: '1'
+  maxscale: '3'
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: 300m
+    memory: 1.0Gi
+hpa:
+  minCount: 1
+  maxCount: 3
+config:
+  apiBaseUrl: https://order-api.dev.dummy.local
+  authUrl: https://order-auth.dev.dummy.local
+  logLevel: DEBUG

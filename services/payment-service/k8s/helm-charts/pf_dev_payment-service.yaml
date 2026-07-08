@@ -1,0 +1,31 @@
+nameOverride: payment-service
+environment: pf_dev
+namespace: payment-pf-dev
+image:
+  repository: registry.example.com/platform/payment-service
+  tag: 2.1.0-pf-dev
+  pullPolicy: IfNotPresent
+  filebeatRepository: registry.example.com/tools/filebeat
+  filebeatTag: 8.5.1
+dockerRegSecret: regsecret
+restartPolicy: Always
+replicas: 1
+knative:
+  metric: concurrency
+  target: '4'
+  minscale: '1'
+  maxscale: '3'
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: 300m
+    memory: 1.0Gi
+hpa:
+  minCount: 1
+  maxCount: 3
+config:
+  apiBaseUrl: https://payment-api.pf-dev.dummy.local
+  authUrl: https://payment-auth.pf-dev.dummy.local
+  logLevel: INFO
